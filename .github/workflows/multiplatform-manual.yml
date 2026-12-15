@@ -227,8 +227,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # 自用：Intel 版已打好；Apple Silicon 改用 macos-14 机器池（macos-15 一直排不上）
-          - runner: macos-14
+          # 自用：Intel 版已打好；Apple Silicon 改用 macos-26 机器池（macos-15 一直排不上）
+          - runner: macos-26
             arch: arm64
             machine: arm64
     env:
