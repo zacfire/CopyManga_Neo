@@ -227,12 +227,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - runner: macos-15
+          # 自用：Intel 版已打好；Apple Silicon 改用 macos-14 机器池（macos-15 一直排不上）
+          - runner: macos-14
             arch: arm64
             machine: arm64
-          - runner: macos-15-intel
-            arch: x64
-            machine: x86_64
     env:
       # 无开发者证书时只生成本地测试包，签名/公证由维护者另行配置。
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
