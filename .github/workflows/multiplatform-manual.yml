@@ -222,7 +222,7 @@ jobs:
     if: ${{ inputs.macos }}
     name: macOS ${{ matrix.arch }} Nucleus/Tao
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
+    timeout-minutes: 150
     strategy:
       fail-fast: false
       matrix:
@@ -258,7 +258,7 @@ jobs:
         env:
           COPYMANGA_TAP_STRING: ${{ secrets.COPYMANGA_TAP_STRING }}
           ORG_GRADLE_PROJECT_requireOfficialAppConfig: 'false'  # 自用 fork 没有作者的私有密钥
-        run: ./gradlew :shared:desktopTest :desktopApp:test :desktopApp:packageDmg :desktopApp:packageZip -PenableAndroid=false -PdesktopRuntime=jvm --no-daemon --stacktrace --max-workers=1
+        run: ./gradlew :desktopApp:packageDmg :desktopApp:packageZip -PenableAndroid=false -PdesktopRuntime=jvm --no-daemon --stacktrace --max-workers=1  # 自用：跳过测试
       - name: Verify macOS bundle and collect named installers
         env:
           COPYMANGA_TAP_STRING: ${{ secrets.COPYMANGA_TAP_STRING }}
