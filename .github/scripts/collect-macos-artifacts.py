@@ -79,7 +79,9 @@ def main():
     spec = importlib.util.spec_from_file_location("app_config", root / ".github/scripts/verify-app-config.py")
     config = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(config)
-    config.verify("desktop", bundle, os.environ.get("COPYMANGA_TAP_STRING", "").strip())
+    tap_string = os.environ.get("COPYMANGA_TAP_STRING", "").strip()
+    if tap_string:  # 自用 fork 没有作者的私有密钥时跳过这项核对
+        config.verify("desktop", bundle, tap_string)
     collect_installers(binary_root, root / "desktopApp/build/installer", version, args.architecture)
     print(f"Verified macOS {args.architecture} bundle and collected DMG/ZIP")
 

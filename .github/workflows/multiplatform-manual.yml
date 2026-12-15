@@ -257,7 +257,7 @@ jobs:
       - name: Test desktop and package macOS Nucleus/Tao app
         env:
           COPYMANGA_TAP_STRING: ${{ secrets.COPYMANGA_TAP_STRING }}
-          ORG_GRADLE_PROJECT_requireOfficialAppConfig: 'true'
+          ORG_GRADLE_PROJECT_requireOfficialAppConfig: 'false'  # 自用 fork 没有作者的私有密钥
         run: ./gradlew :shared:desktopTest :desktopApp:test :desktopApp:packageDmg :desktopApp:packageZip -PenableAndroid=false -PdesktopRuntime=jvm --no-daemon --stacktrace --max-workers=1
       - name: Verify macOS bundle and collect named installers
         env:
