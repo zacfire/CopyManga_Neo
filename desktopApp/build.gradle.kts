@@ -42,6 +42,8 @@ tasks.matching { it.name == "generateGraalvmProjectResourceMetadata" }.configure
 
 nucleus.application {
     mainClass = "com.rchdliang.copymanga_neo.desktop.NativeMainKt"
+    // 自用 fork：Tao 在 macOS 上必须跑在主线程，显式加上启动参数。
+    if (hostIsMacOS) jvmArgs += listOf("-XstartOnFirstThread")
     graalvm {
         isEnabled = !hostIsMacOS
         imageName = "CopyMangaNeo"

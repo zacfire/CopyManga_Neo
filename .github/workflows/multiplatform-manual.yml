@@ -259,6 +259,8 @@ jobs:
           COPYMANGA_TAP_STRING: ${{ secrets.COPYMANGA_TAP_STRING }}
           ORG_GRADLE_PROJECT_requireOfficialAppConfig: 'false'  # 自用 fork 没有作者的私有密钥
         run: ./gradlew :desktopApp:packageDmg :desktopApp:packageZip -PenableAndroid=false -PdesktopRuntime=jvm --no-daemon --stacktrace --max-workers=1  # 自用：跳过测试
+      - name: Show macOS launcher config
+        run: cat desktopApp/build/compose/binaries/main/app/CopyMangaNeo.app/Contents/app/*.cfg || true
       - name: Verify macOS bundle and collect named installers
         env:
           COPYMANGA_TAP_STRING: ${{ secrets.COPYMANGA_TAP_STRING }}
